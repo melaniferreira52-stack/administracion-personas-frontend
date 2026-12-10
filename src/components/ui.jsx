@@ -89,3 +89,13 @@ export function ToastProvider({ children }) {
     </ToastCtx.Provider>
   );
 }
+
+export function Fab({ onClick, label }) {
+  return (
+    <div className="fab-wrap">
+      <div className="fab-in">
+        <button type="button" className="fab" onClick={onClick} aria-label={label} title={label}>+</button>
+      </div>
+    </div>
+  );
+}

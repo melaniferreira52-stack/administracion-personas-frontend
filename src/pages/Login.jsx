@@ -23,7 +23,7 @@ export default function Login() {
     try {
       const r = await authApi.login({ correo: f.correo.trim(), password: f.password });
       login(r.token);
-      nav('/personas', { replace: true });
+      nav('/inicio', { replace: true });
     } catch (x) {
       setError(x);
       setCargando(false);

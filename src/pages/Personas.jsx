@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { gestionApi } from '../api.js';
-import { Confirmar, ErrorBox, Field, Modal, Spinner, useToast } from '../components/ui.jsx';
+import { Confirmar, ErrorBox, Fab, Field, Modal, Spinner, useToast } from '../components/ui.jsx';
+import { IconEdit, IconTrash } from '../components/Icons.jsx';
 import { formatoFecha, hoyISO, nombreCompleto } from '../utils.js';
 
 const VACIO = {
@@ -70,7 +70,7 @@ export default function Personas() {
   const [lista, setLista] = useState(null);
   const [error, setError] = useState(null);
   const [q, setQ] = useState('');
-  const [form, setForm] = useState(null); // null = cerrado | {} = nueva | persona = editar
+  const [form, setForm] = useState(null);
   const [borrar, setBorrar] = useState(null);
   const [borrando, setBorrando] = useState(false);
 
@@ -91,11 +91,11 @@ export default function Personas() {
     return lista.filter((p) => `${nombreCompleto(p)} ${p.ciudad_domicilio}`.toLowerCase().includes(t));
   }, [lista, q]);
 
-  async function eliminar() {
+  async function desactivar() {
     setBorrando(true);
     try {
       await gestionApi.usuarios.eliminar(borrar.id);
-      toast('Persona eliminada');
+      toast('Persona desactivada');
       setBorrar(null);
       cargar();
     } catch (x) {
@@ -108,62 +108,44 @@ export default function Personas() {
 
   return (
     <>
-      <div className="page-head">
-        <div>
-          <h1>Personas</h1>
-          <p className="muted">Administra las personas registradas, sus teléfonos y redes sociales.</p>
-        </div>
-        <button className="btn btn-primary" onClick={() => setForm({})}>+ Nueva persona</button>
-      </div>
+      <h1 className="page-title">Personas</h1>
+      <input className="input search" placeholder="Buscar por nombre o ciudad…" value={q} onChange={(e) => setQ(e.target.value)} />
+      <ErrorBox error={error} />
+      {!lista && !error && <Spinner />}
+      {lista && (filtrada.length === 0 ? (
+        <div className="empty">{lista.length === 0 ? 'Aún no hay personas registradas.' : 'Sin resultados para tu búsqueda.'}</div>
+      ) : (
+        <ul className="cards">
+          {filtrada.map((p) => (
+            <li key={p.id} className="item">
+              <div className="item-top">
+                <strong>{nombreCompleto(p)}</strong>
+                <div className="item-tools">
+                  <button className="tool" onClick={() => setForm(p)} aria-label="Editar persona" title="Editar">
+                    <IconEdit size={18} />
+                  </button>
+                  <button className="tool danger" onClick={() => setBorrar(p)} aria-label="Desactivar persona" title="Desactivar">
+                    <IconTrash size={18} />
+                  </button>
+                </div>
+              </div>
+              <div className="item-sub">{p.ciudad_domicilio} · {p.edad} años · Nac. {formatoFecha(p.fecha_nacimiento)}</div>
+            </li>
+          ))}
+        </ul>
+      ))}
 
-      <div className="card">
-        <div className="toolbar">
-          <input className="input" placeholder="Buscar por nombre o ciudad…" value={q} onChange={(e) => setQ(e.target.value)} />
-        </div>
-        <ErrorBox error={error} />
-        {!lista && !error && <Spinner />}
-        {lista && (
-          filtrada.length === 0 ? (
-            <div className="empty">{lista.length === 0 ? 'Aún no hay personas registradas.' : 'Sin resultados para tu búsqueda.'}</div>
-          ) : (
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
-                  <tr><th>Nombre</th><th>Edad</th><th>Nacimiento</th><th>Ciudad</th><th className="right">Acciones</th></tr>
-                </thead>
-                <tbody>
-                  {filtrada.map((p) => (
-                    <tr key={p.id}>
-                      <td><strong>{nombreCompleto(p)}</strong></td>
-                      <td>{p.edad}</td>
-                      <td>{formatoFecha(p.fecha_nacimiento)}</td>
-                      <td>{p.ciudad_domicilio}</td>
-                      <td className="right nowrap">
-                        <Link className="btn btn-outline btn-sm" to={`/personas/${p.id}`}>Ver</Link>{' '}
-                        <button className="btn btn-outline btn-sm" onClick={() => setForm(p)}>Editar</button>{' '}
-                        <button className="btn btn-danger-soft btn-sm" onClick={() => setBorrar(p)}>Eliminar</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )
-        )}
-      </div>
+      <Fab onClick={() => setForm({})} label="Nueva persona" />
 
       {form && (
-        <PersonaForm
-          persona={form.id ? form : null}
-          onClose={() => setForm(null)}
-          onGuardado={() => { setForm(null); cargar(); }}
-        />
+        <PersonaForm persona={form.id ? form : null} onClose={() => setForm(null)} onGuardado={() => { setForm(null); cargar(); }} />
       )}
       {borrar && (
         <Confirmar
-          titulo="Eliminar persona"
-          mensaje={`¿Seguro que quieres eliminar a ${nombreCompleto(borrar)}?`}
-          onConfirm={eliminar}
+          titulo="Desactivar persona"
+          mensaje={`¿Seguro que quieres desactivar a ${nombreCompleto(borrar)}?`}
+          textoBoton="Desactivar"
+          onConfirm={desactivar}
           onClose={() => setBorrar(null)}
           cargando={borrando}
         />

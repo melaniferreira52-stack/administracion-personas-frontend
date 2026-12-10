@@ -8,9 +8,12 @@ import Recuperar from './pages/Recuperar.jsx';
 import Restablecer from './pages/Restablecer.jsx';
 import OAuthResultado from './pages/OAuthResultado.jsx';
 import Personas from './pages/Personas.jsx';
-import PersonaDetalle from './pages/PersonaDetalle.jsx';
+import Inicio from './pages/Inicio.jsx';
+import Telefonos from './pages/Telefonos.jsx';
 import Redes from './pages/Redes.jsx';
 import Reportes from './pages/Reportes.jsx';
+import useDeepLinkOAuth from './useDeepLinkOAuth.js';
+
 
 function Privada({ children }) {
   const { token } = useAuth();
@@ -19,10 +22,11 @@ function Privada({ children }) {
 
 function Publica({ children }) {
   const { token } = useAuth();
-  return token ? <Navigate to="/personas" replace /> : children;
+  return token ? <Navigate to="/inicio" replace /> : children;
 }
 
 export default function App() {
+  useDeepLinkOAuth();
   return (
     <Routes>
       <Route path="/login" element={<Publica><Login /></Publica>} />
@@ -33,13 +37,14 @@ export default function App() {
       <Route path="/oauth/resultado" element={<OAuthResultado />} />
 
       <Route element={<Privada><Layout /></Privada>}>
+        <Route path="/inicio" element={<Inicio />} />
         <Route path="/personas" element={<Personas />} />
-        <Route path="/personas/:id" element={<PersonaDetalle />} />
-        <Route path="/redes-sociales" element={<Redes />} />
-        <Route path="/reportes" element={<Reportes />} />
+        <Route path="/telefonos" element={<Telefonos />} />
+        <Route path="/redes" element={<Redes />} />
+        <Route path="/reporte" element={<Reportes />} />
       </Route>
 
-      <Route path="*" element={<Navigate to="/personas" replace />} />
+      <Route path="*" element={<Navigate to="/inicio" replace />} />
     </Routes>
   );
 }

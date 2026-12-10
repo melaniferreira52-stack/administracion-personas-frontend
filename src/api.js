@@ -72,6 +72,7 @@ export const gestionApi = {
     eliminar: (id) => request(GESTION, `/api/usuarios/${id}`, json('DELETE')),
   },
   telefonos: {
+    listar: () => request(GESTION, '/api/telefonos'),
     listarPorUsuario: (uid) => request(GESTION, `/api/telefonos/usuario/${uid}`),
     crear: (b) => request(GESTION, '/api/telefonos', json('POST', b)),
     actualizar: (id, b) => request(GESTION, `/api/telefonos/${id}`, json('PUT', b)),
@@ -84,6 +85,7 @@ export const gestionApi = {
     eliminar: (id) => request(GESTION, `/api/redes-sociales/${id}`, json('DELETE')),
   },
   perfiles: {
+    listar: () => request(GESTION, '/api/perfiles-sociales'),
     listarPorUsuario: (uid) => request(GESTION, `/api/perfiles-sociales/usuario/${uid}`),
     crear: (b) => request(GESTION, '/api/perfiles-sociales', json('POST', b)),
     actualizar: (rid, uid, b) => request(GESTION, `/api/perfiles-sociales/${rid}/${uid}`, json('PUT', b)),

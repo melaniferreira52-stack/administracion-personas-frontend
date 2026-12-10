@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { reportesApi } from '../api.js';
 import { ErrorBox, useToast } from '../components/ui.jsx';
-import { hoyISO } from '../utils.js';
+import { IconPdf } from '../components/Icons.jsx';
+import { descargarReporte } from '../descargarReporte.js';
 
 export default function Reportes() {
   const toast = useToast();
@@ -12,15 +12,7 @@ export default function Reportes() {
     setError(null);
     setCargando(true);
     try {
-      const blob = await reportesApi.personas();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `reporte_personas_${hoyISO()}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      await descargarReporte();
       toast('Reporte descargado');
     } catch (x) {
       setError(x);
@@ -31,22 +23,19 @@ export default function Reportes() {
 
   return (
     <>
-      <div className="page-head">
-        <div>
-          <h1>Reportes</h1>
-          <p className="muted">Genera un PDF con todas las personas, sus teléfonos y redes sociales.</p>
-        </div>
-      </div>
-      <div className="card report">
-        <div className="report-icon">📄</div>
-        <div>
-          <h2>Reporte de personas</h2>
-          <p className="muted">Incluye datos personales, teléfonos y perfiles sociales de cada persona activa.</p>
-          <ErrorBox error={error} />
-          <button className="btn btn-primary" onClick={generar} disabled={cargando}>
-            {cargando ? 'Generando PDF…' : 'Descargar PDF'}
-          </button>
-        </div>
+      <h1 className="page-title">Reporte PDF</h1>
+      <p className="muted">
+        Genera el reporte con todas las personas activas: nombres, fechas de nacimiento, edades, ciudades, teléfonos y
+        perfiles sociales. El documento se genera con la fecha y hora actuales y tu correo como solicitante.
+      </p>
+      <div className="report-card">
+        <span className="report-icon"><IconPdf size={34} /></span>
+        <h2>Reporte de personas</h2>
+        <p className="muted small">Formato PDF · Paginado · Generado en el servidor</p>
+        <ErrorBox error={error} />
+        <button className="btn btn-primary cta" onClick={generar} disabled={cargando}>
+          {cargando ? 'Generando PDF…' : 'Descargar reporte'}
+        </button>
       </div>
     </>
   );

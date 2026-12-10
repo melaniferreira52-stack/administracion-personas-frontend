@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { Browser } from '@capacitor/browser';
 import { authApi } from '../api.js';
 
 const Google = () => (
@@ -15,13 +17,20 @@ const Facebook = () => (
   </svg>
 );
 
+// En el APK abre el login en el navegador; en la web el enlace funciona normal
+const abrir = (proveedor) => async (e) => {
+  if (!Capacitor.isNativePlatform()) return;
+  e.preventDefault();
+  await Browser.open({ url: `${authApi.oauthUrl(proveedor)}?origen=app` });
+};
+
 export default function SocialButtons() {
   return (
     <>
       <div className="divider"><span>o continúa con</span></div>
       <div className="social">
-        <a className="btn btn-outline" href={authApi.oauthUrl('google')}><Google /> Google</a>
-        <a className="btn btn-outline" href={authApi.oauthUrl('facebook')}><Facebook /> Facebook</a>
+        <a className="btn btn-outline" href={authApi.oauthUrl('google')} onClick={abrir('google')}><Google /> Google</a>
+        <a className="btn btn-outline" href={authApi.oauthUrl('facebook')} onClick={abrir('facebook')}><Facebook /> Facebook</a>
       </div>
     </>
   );

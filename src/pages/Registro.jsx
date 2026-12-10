@@ -5,6 +5,7 @@ import SocialButtons from '../components/SocialButtons.jsx';
 import { ErrorBox, Field } from '../components/ui.jsx';
 import { authApi } from '../api.js';
 import { PASSWORD_MSG, PASSWORD_OK } from '../utils.js';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 export default function Registro() {
   const nav = useNavigate();
@@ -49,10 +50,10 @@ export default function Registro() {
           <input className="input" type="email" value={f.correo} onChange={set('correo')} autoComplete="email" required />
         </Field>
         <Field label="Contraseña" error={local.password} hint={PASSWORD_MSG}>
-          <input className="input" type="password" value={f.password} onChange={set('password')} autoComplete="new-password" required />
+          <PasswordInput value={f.password} onChange={set('password')} />
         </Field>
         <Field label="Confirmar contraseña" error={local.confirmar}>
-          <input className="input" type="password" value={f.confirmar} onChange={set('confirmar')} autoComplete="new-password" required />
+          <PasswordInput value={f.confirmar} onChange={set('confirmar')} />
         </Field>
         <button className="btn btn-primary btn-block" disabled={cargando}>{cargando ? 'Creando…' : 'Crear cuenta'}</button>
       </form>

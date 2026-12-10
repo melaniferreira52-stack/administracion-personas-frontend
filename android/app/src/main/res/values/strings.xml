@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Administracion Personas</string>
+    <string name="title_activity_main">Administracion Personas</string>
+    <string name="package_name">com.tunombre.adminpersonas</string>
+    <string name="custom_url_scheme">com.tunombre.adminpersonas</string>
+</resources>

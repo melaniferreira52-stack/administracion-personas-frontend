@@ -23,7 +23,7 @@ export default function OAuthResultado() {
       return;
     }
     authApi.canjear(codigo)
-      .then((r) => { login(r.token); nav('/personas', { replace: true }); })
+      .then((r) => { login(r.token); nav('/inicio', { replace: true }); })
       .catch(setError);
   }, [params, login, nav]);
 

@@ -51,10 +51,10 @@ export default function Restablecer() {
             onChange={(e) => setF({ ...f, codigo: e.target.value.replace(/\D/g, '') })} placeholder="000000" required />
         </Field>
         <Field label="Nueva contraseña" error={local.nueva} hint={PASSWORD_MSG}>
-          <input className="input" type="password" value={f.nueva} onChange={set('nueva')} autoComplete="new-password" required />
+          <PasswordInput value={f.nueva} onChange={set('nueva')} />
         </Field>
         <Field label="Confirmar contraseña" error={local.confirmar}>
-          <input className="input" type="password" value={f.confirmar} onChange={set('confirmar')} autoComplete="new-password" required />
+          <PasswordInput value={f.confirmar} onChange={set('confirmar')} />
         </Field>
         <button className="btn btn-primary btn-block" disabled={cargando}>{cargando ? 'Guardando…' : 'Restablecer contraseña'}</button>
       </form>
